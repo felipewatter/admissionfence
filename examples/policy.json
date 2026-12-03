@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "pod-create",
+      "target": {
+        "group": "",
+        "version": "v1",
+        "resource": "pods"
+      },
+      "equivalents": [],
+      "equivalents_complete": true,
+      "operation": "CREATE",
+      "scope": "Namespaced",
+      "namespace_labels": {
+        "environment": "prod"
+      },
+      "old_labels": null,
+      "new_labels": {},
+      "trusted_webhooks": [
+        "policy.example.test",
+        "backup.example.test"
+      ],
+      "min_fail_closed": 2
+    },
+    {
+      "id": "pod-update",
+      "target": {
+        "group": "",
+        "version": "v1",
+        "resource": "pods"
+      },
+      "equivalents": [],
+      "equivalents_complete": true,
+      "operation": "UPDATE",
+      "scope": "Namespaced",
+      "namespace_labels": {
+        "environment": "prod"
+      },
+      "old_labels": {
+        "track": "stable"
+      },
+      "new_labels": {
+        "track": "canary"
+      },
+      "trusted_webhooks": [
+        "policy.example.test",
+        "backup.example.test"
+      ],
+      "min_fail_closed": 2
+    },
+    {
+      "id": "ephemeral-update",
+      "target": {
+        "group": "",
+        "version": "v1",
+        "resource": "pods/ephemeralcontainers"
+      },
+      "equivalents": [],
+      "equivalents_complete": true,
+      "operation": "UPDATE",
+      "scope": "Namespaced",
+      "namespace_labels": {
+        "environment": "prod"
+      },
+      "old_labels": {},
+      "new_labels": {},
+      "trusted_webhooks": [
+        "policy.example.test",
+        "backup.example.test"
+      ],
+      "min_fail_closed": 2
+    },
+    {
+      "id": "deployment-alias",
+      "target": {
+        "group": "apps",
+        "version": "v1",
+        "resource": "deployments"
+      },
+      "equivalents": [
+        {
+          "group": "apps",
+          "version": "v1beta1",
+          "resource": "deployments"
+        }
+      ],
+      "equivalents_complete": true,
+      "operation": "CREATE",
+      "scope": "Namespaced",
+      "namespace_labels": {
+        "environment": "prod"
+      },
+      "old_labels": null,
+      "new_labels": {},
+      "trusted_webhooks": [
+        "policy.example.test",
+        "backup.example.test"
+      ],
+      "min_fail_closed": 1
+    },
+    {
+      "id": "cluster-role-create",
+      "target": {
+        "group": "rbac.authorization.k8s.io",
+        "version": "v1",
+        "resource": "clusterroles"
+      },
+      "equivalents": [],
+      "equivalents_complete": true,
+      "operation": "CREATE",
+      "scope": "Cluster",
+      "namespace_labels": null,
+      "old_labels": null,
+      "new_labels": {},
+      "trusted_webhooks": [
+        "policy.example.test",
+        "backup.example.test"
+      ],
+      "min_fail_closed": 1
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "webhooks": [
+    {
+      "name": "policy.example.test",
+      "rules": [
+        {
+          "apiGroups": [
+            "*"
+          ],
+          "apiVersions": [
+            "*"
+          ],
+          "resources": [
+            "*"
+          ],
+          "operations": [
+            "*"
+          ],
+          "scope": "*"
+        }
+      ],
+      "matchConditions": [],
+      "failurePolicy": "Ignore"
+    },
+    {
+      "name": "backup.example.test",
+      "rules": [
+        {
+          "apiGroups": [
+            "*"
+          ],
+          "apiVersions": [
+            "*"
+          ],
+          "resources": [
+            "*/*"
+          ],
+          "operations": [
+            "*"
+          ],
+          "scope": "*"
+        }
+      ],
+      "matchConditions": [
+        {
+          "name": "review-required",
+          "expression": "true"
+        }
+      ]
+    }
+  ]
+}

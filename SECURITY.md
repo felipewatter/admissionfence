@@ -1,0 +1,3 @@
+# Security policy
+
+Supported: latest v1.x release while maintained. Report suspected vulnerabilities privately through GitHub Security Advisories if enabled, or contact the maintainer through the GitHub profile. Provide minimal synthetic reproduction, version, expected and actual behavior, and impact. Do not disclose real cluster configurations, credentials, endpoint names or private incident details publicly. Coordinate disclosure with maintainers. This offline project is experimental and has no independent security audit; see [threat model](docs/THREAT_MODEL.md). Do not use as the only enforcement layer. Treat invalid evidence/exit 2 as a block.

@@ -1,0 +1,8 @@
+# Operational runbook
+
+1. Identify critical validating-stage scenarios, including create/update/delete/connect as applicable, subresources and representative namespace/object label classes. Review identities and minimum with policy owners. Never derive policy from the candidate. Exclude unsupported virtual APIs and Namespace subresources.
+2. From an authorized, reviewed inventory, project all relevant API-based validating webhook records, preserving every rule, selector, failure/match policy and CEL condition. Verify the source snapshot, served versions, equivalence catalog and effective labels separately. Record collection provenance and time outside tool. Stop if evidence is unknown, truncated or ambiguous.
+3. Audit baseline and candidate with the same policy; run compare to find regressions. Protect all reports. Investigate AF001 immediately, then identity-specific AF002–005. A threshold pass is not a deployment approval.
+4. Confirm intended policy semantics, availability, conversion and real admission behavior in an isolated integration environment. Review break-glass procedures through authorized change control; don't weaken security or assume all fail-closed behavior is desirable.
+5. Enforce exit 1 and 2 as blocks. Do not use `--fail-on none` in an enforcement gate. Commit/review policy separately and store sanitized evidence with the change record.
+6. For releases: CI matrix must pass, version/commit checks must pass, wheel and source build and smoke validation must pass, checksum file must be generated. Verify tag equals main and download checksums independently. GitHub release only, not PyPI.
